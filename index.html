@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapline: Top Arenası</title>
+<meta name="description" content="İplerini kopar, HAZIR ol, kapıdan ilk sen kaç! Fizik tabanlı top düellosu. 25 dünya, 250 bölüm, Düello Arenası.">
+<meta property="og:title" content="Snapline: Top Arenası">
+<meta property="og:description" content="İplerini kopar, HAZIR ol, kapıdan ilk sen kaç! Fizik tabanlı top düellosu.">
+<meta property="og:image" content="https://barandgc.github.io/feature.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  @font-face { font-family: Fredoka; src: url(fredoka-semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Fredoka; src: url(fredoka-bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #0B0D12; --panel: #151923; --panel2: #1C2130; --line: #2A3142;
+    --text: #F2F4F8; --muted: #9AA3B5; --red: #FF3B47; --blue: #3B8BFF;
+    --ice: #7FE3FF; --gold: #FFC53D; --green: #2BD37A;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ice); }
+  h1, h2, h3, .brand { font-family: Fredoka, system-ui, sans-serif; line-height: 1.15; margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .top .mini { display: flex; align-items: center; gap: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
+  .top .mini img { width: 34px; height: 34px; border-radius: 9px; }
+  .lang { position: relative; }
+  .lang select { appearance: none; -webkit-appearance: none; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; font: 600 14px system-ui, sans-serif; padding: 10px 38px 10px 16px; min-height: 44px; cursor: pointer; }
+  .lang::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 40px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .ropes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+  .ropes line { stroke-width: 1.4; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.4s ease-out forwards; }
+  .ropes .snap { animation: draw 2.4s ease-out forwards, snap 5s 2.6s ease-in-out infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes snap { 0%, 70% { opacity: 1; } 75%, 92% { opacity: 0; } 100% { opacity: 1; } }
+  .hero-text { position: relative; }
+  .logo { font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(54px, 9vw, 96px); letter-spacing: -1px; }
+  .logo .r { color: var(--red); }
+  .sub { font-family: Fredoka, sans-serif; font-weight: 600; letter-spacing: .35em; color: var(--ice); font-size: clamp(14px, 2vw, 19px); margin-top: 6px; }
+  .tagline { font-size: clamp(18px, 2.3vw, 22px); color: var(--text); margin: 22px 0 10px; max-width: 30em; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn.play { background: var(--red); color: #fff; box-shadow: 0 6px 0 #B3232D; }
+  .btn.play:hover { transform: translateY(-1px); }
+  .btn.ios { background: var(--panel); color: var(--muted); border: 1px solid var(--line); cursor: default; }
+  .btn small { display: block; font-weight: 500; font-size: 11px; opacity: .85; line-height: 1.1; }
+  .btn span { line-height: 1.2; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .phone { position: relative; justify-self: center; width: min(300px, 78vw); aspect-ratio: 9 / 16; border-radius: 34px; padding: 10px; background: linear-gradient(160deg, #262c3d, #121620); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .kicker { color: var(--gold); font-family: Fredoka, sans-serif; font-weight: 600; letter-spacing: .2em; font-size: 13px; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 14px; }
+  .intro { color: var(--muted); max-width: 40em; margin: 0 0 32px; }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .rule { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: relative; }
+  .rule::before { counter-increment: step; content: counter(step); position: absolute; top: 18px; right: 20px; font: 700 34px Fredoka, sans-serif; color: var(--line); }
+  .rule h3 { font-size: 21px; margin-bottom: 8px; }
+  .rule p { margin: 0; color: var(--muted); }
+  .rule .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .shots figure { margin: 0; scroll-snap-align: start; }
+  .shots img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); display: block; background: var(--panel); }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; text-align: center; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; font-size: 22px; }
+  .card h3 { font-size: 20px; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .duel { background: linear-gradient(135deg, #1d4fa8 0%, var(--blue) 100%); border-radius: 22px; padding: 34px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; box-shadow: 0 8px 0 #1B4FA8; }
+  .duel h2 { color: #fff; }
+  .duel p { color: rgba(255,255,255,.88); margin: 0 0 10px; }
+  .duel .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .duel .pills span { background: rgba(255,255,255,.16); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 14px; color: #fff; }
+  .duel img { width: 100%; height: auto; max-width: 240px; justify-self: center; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; border: 3px solid rgba(255,255,255,.25); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--text); text-decoration: none; }
+  footer a:hover { color: var(--ice); }
+
+
+  @media (max-width: 820px) {
+    .hero-grid, .duel { grid-template-columns: 1fr; }
+    .rules, .features { grid-template-columns: 1fr; }
+    .hero { padding-top: 16px; }
+    .phone { margin-top: 8px; }
+  }
+  @media (min-width: 821px) and (max-width: 1000px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ropes line, .ropes .snap { animation: none; stroke-dashoffset: 0; }
+  }
+</style></head>
+<body>
+<div class="wrap top">
+  <a class="mini" href="#"><img src="icon.png" alt="" width="34" height="34">Snapline</a>
+  <label class="lang">
+    <select id="lang" aria-label="Dil / Language">
+      <option value="tr">Türkçe</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="ru">Русский</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+  </label>
+</div>
+
+<header class="hero">
+  <svg class="ropes" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#FF3B47">
+      <line x1="300" y1="380" x2="0" y2="120"/><line x1="300" y1="380" x2="0" y2="260"/>
+      <line x1="300" y1="380" x2="0" y2="420"/><line class="snap" x1="300" y1="380" x2="40" y2="640"/>
+      <line x1="300" y1="380" x2="180" y2="0"/><line x1="300" y1="380" x2="320" y2="640"/>
+    </g>
+    <g stroke="#3B8BFF">
+      <line x1="900" y1="240" x2="1200" y2="40"/><line class="snap" x1="900" y1="240" x2="1200" y2="200"/>
+      <line x1="900" y1="240" x2="1200" y2="420"/><line x1="900" y1="240" x2="760" y2="0"/>
+      <line x1="900" y1="240" x2="1040" y2="640"/><line x1="900" y1="240" x2="1200" y2="600"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 class="logo">SNAP<span class="r">LINE</span></h1>
+      <div class="sub" data-i18n="sub">TOP ARENASI</div>
+      <p class="tagline" data-i18n="tagline">İplerini kopar, HAZIR ol, kapıdan ilk sen kaç!</p>
+      <p class="lead" data-i18n="lead">Topun arenanın duvarlarına iplerle bağlı. Çek, nişan al, bırak. Son ipin koptuğunda çıkış kapısı yalnızca sana açılır. Fizik tabanlı, hızlı ve her atışı bir karar olan bir top düellosu.</p>
+      <div class="cta">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.sitecepte.snapline">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16-9.4c.4-.2.4-.8 0-1L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+          <span><small data-i18n="playSmall">Şimdi indir</small>Google Play</span>
+        </a>
+        <span class="btn ios" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.3zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>
+          <span><small data-i18n="iosSmall">Yakında</small>App Store</span>
+        </span>
+      </div>
+      <p class="note" data-i18n="note">Ücretsiz · İnternet gerekmez · 10 dil</p>
+    </div>
+    <div class="phone"><img src="shot-1.png" alt="" width="1080" height="1920"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="kicker" data-i18n="howK">Nasıl oynanır</div>
+      <h2 data-i18n="howH">Üç adımda kaçış</h2>
+      <div class="rules">
+        <div class="rule">
+          <h3><span class="dot" style="background:var(--red)"></span><span data-i18n="r1h">Fırlat</span></h3>
+          <p data-i18n="r1p">Topunu çek, nişan al ve bırak. Fırlattıkça ipler gerilir ve kopar.</p>
+        </div>
+        <div class="rule">
+          <h3><span class="dot" style="background:var(--green)"></span><span data-i18n="r2h">HAZIR ol</span></h3>
+          <p data-i18n="r2p">Son ipin de koptuğunda HAZIR olursun. Ama dikkat: duvara sert çarparsan yeni bir ip yakalanırsın.</p>
+        </div>
+        <div class="rule">
+          <h3><span class="dot" style="background:var(--gold)"></span><span data-i18n="r3h">İlk sen kaç</span></h3>
+          <p data-i18n="r3p">Çıkış kapısı yalnızca HAZIR topa açılır. Kapıdan ilk kaçan kazanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker" data-i18n="shotsK">Ekranlar</div>
+      <h2 data-i18n="shotsH">Oyundan görüntüler</h2>
+      <div class="shots">
+        <figure><img src="shot-1.png" alt="" loading="lazy" width="1080" height="1920"><figcaption data-i18n="cap1">Senaryo maçı</figcaption></figure>
+        <figure><img src="shot-2.png" alt="" loading="lazy" width="1080" height="1920"><figcaption data-i18n="cap2">Son İp</figcaption></figure>
+        <figure><img src="shot-3.png" alt="" loading="lazy" width="1080" height="1920"><figcaption data-i18n="cap3">Kaçış Arenası</figcaption></figure>
+        <figure><img src="shot-4.png" alt="" loading="lazy" width="1080" height="1920"><figcaption data-i18n="cap4">Dünya haritası</figcaption></figure>
+        <figure><img src="shot-5.png" alt="" loading="lazy" width="1080" height="1920"><figcaption data-i18n="cap5">Topunu süsle</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker" data-i18n="featK">İçerik</div>
+      <h2 data-i18n="featH">Her bölüm başka bir bulmaca</h2>
+      <div class="features">
+        <div class="card"><div class="ic" style="background:rgba(255,59,71,.15)">🗺️</div><h3 data-i18n="f1h">25 dünya, 250 bölüm</h3><p data-i18n="f1p">Bataklıklar, buz mağaraları, rüzgâr vadileri, volkanlar… Hiçbir bölüm bir başkasına benzemez.</p></div>
+        <div class="card"><div class="ic" style="background:rgba(255,197,61,.15)">👑</div><h3 data-i18n="f2h">25 bekçi</h3><p data-i18n="f2p">Her dünyanın sonunda kendi yetenekleriyle bir bekçi seni bekler. Yendikçe yeni yetenekler açılır.</p></div>
+        <div class="card"><div class="ic" style="background:rgba(127,227,255,.15)">⚡</div><h3 data-i18n="f3h">11 yetenek</h3><p data-i18n="f3p">Hızlan, Dondur, Makas, Hayalet, Klon… Her maça üç tanesini tak, kademelerini yükselt.</p></div>
+        <div class="card"><div class="ic" style="background:rgba(59,139,255,.15)">👥</div><h3 data-i18n="f4h">2 kişi aynı cihazda</h3><p data-i18n="f4p">Arkadaşınla aynı telefonda karşılıklı oyna: alt yarı kırmızı, üst yarı mavi.</p></div>
+        <div class="card"><div class="ic" style="background:rgba(43,211,122,.15)">🎨</div><h3 data-i18n="f5h">Topunu süsle</h3><p data-i18n="f5p">18 renk, 13 yüz ifadesi ve 48 ülke bayrağı. Ülkeni arenada temsil et.</p></div>
+        <div class="card"><div class="ic" style="background:rgba(255,197,61,.15)">🎁</div><h3 data-i18n="f6h">Her gün ödül</h3><p data-i18n="f6p">7 günlük giriş ödülü, her gün yeni bir düello ve Hızlı Maç.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="duel">
+        <div>
+          <div class="kicker" style="color:#fff;opacity:.8" data-i18n="duelK">Yeni mod</div>
+          <h2 data-i18n="duelH">Düello Arenası</h2>
+          <p data-i18n="duelP">Topunu yerleştir, yönünü seç, Başlat'a bas ve izle! Son İp'te ipi biten elenir, en son kalan kazanır. Kaçış Arenası'nda HAZIR olan ilk top kapıdan kaçar.</p>
+          <div class="pills"><span data-i18n="pill1">2–8 top</span><span data-i18n="pill2">3 hız</span><span data-i18n="pill3">Açılabilen arenalar</span></div>
+        </div>
+        <img src="shot-2.png" alt="" loading="lazy" width="1080" height="1920">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 Snapline</div>
+    <nav>
+      <a href="https://sites.google.com/view/snapline-gizlilik" data-i18n="privacy">Gizlilik politikası</a>
+      <a href="mailto:barandoguc720@gmail.com" data-i18n="contact">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+  (function () {
+    var T = window.SNAPLINE_I18N;
+    var select = document.getElementById('lang');
+    var nodes = document.querySelectorAll('[data-i18n]');
+    var titles = { tr: 'Snapline: Top Arenası', en: 'Snapline: Ball Arena' };
+    function setLang(lang) {
+      if (!T[lang]) lang = 'en';
+      var t = T[lang];
+      for (var i = 0; i < nodes.length; i++) {
+        var key = nodes[i].getAttribute('data-i18n');
+        if (t[key]) nodes[i].textContent = t[key];
+      }
+      document.documentElement.lang = lang;
+      document.title = 'Snapline: ' + t.title;
+      select.value = lang;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    select.addEventListener('change', function () { setLang(select.value); });
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved && T[saved]) { setLang(saved); return; }
+    var prefs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).toLowerCase().slice(0, 2);
+      if (T[code]) { setLang(code); return; }
+    }
+    setLang('en');
+  })();
+</script>
+</body>
+</html>
